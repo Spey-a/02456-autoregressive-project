@@ -35,6 +35,11 @@ from protgen.models import build_model
 UNIGRAM_BASELINE = 2.803          # nats/residue, fit on train, measured on test
 
 
+def forward(model, x, y):
+    """Conditional models also take the family label; unconditional ones do not."""
+    return model(x, y) if getattr(model, "conditional", False) else model(x)
+
+
 def evaluate(model, dataset, device, batch_size=512):
     """Mean NLL per predicted token over a whole split, in nats.
 
@@ -48,7 +53,8 @@ def evaluate(model, dataset, device, batch_size=512):
         for i in range(0, len(dataset), batch_size):
             x = dataset.tokens[i:i + batch_size].to(device)
             target = dataset.tokens_shifted[i:i + batch_size].to(device)
-            logits = model(x)
+            y = dataset.labels[i:i + batch_size].to(device)
+            logits = forward(model, x, y)
             total_loss += F.cross_entropy(
                 logits.reshape(-1, logits.size(-1)), target.reshape(-1),
                 ignore_index=IGNORE_INDEX, reduction="sum",
@@ -61,7 +67,7 @@ def main():
     p = argparse.ArgumentParser(description=__doc__,
                                 formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--model", default="mlp",
-                   choices=["mlp", "gru", "lstm", "transformer"])
+                   choices=["mlp", "gru", "lstm", "transformer", "crnn", "clstm"])
     p.add_argument("--name", default=None, help="checkpoint name (default: the model name)")
     p.add_argument("--epochs", type=int, default=10)
     p.add_argument("--batch-size", type=int, default=128)
@@ -70,6 +76,8 @@ def main():
     p.add_argument("--hidden", type=int, default=None, help="hidden size (MLP/RNN)")
     p.add_argument("--layers", type=int, default=None, help="layers (RNN/Transformer)")
     p.add_argument("--context", type=int, default=3, help="context width (MLP only)")
+    p.add_argument("--label-dropout", type=float, default=0.1,
+                   help="chance of hiding the family label (conditional models only)")
     p.add_argument("--clip", type=float, default=1.0, help="gradient-norm clip, 0 to disable")
     p.add_argument("--patience", type=int, default=3,
                    help="stop after this many epochs without validation improvement")
@@ -98,6 +106,12 @@ def main():
             kwargs["hidden"] = args.hidden
         if args.layers:
             kwargs["layers"] = args.layers
+    elif args.model in ("crnn", "clstm"):
+        kwargs["label_dropout"] = args.label_dropout
+        if args.hidden:
+            kwargs["hidden"] = args.hidden
+        if args.layers:
+            kwargs["layers"] = args.layers
     else:
         if args.hidden:
             kwargs["d_model"] = args.hidden
@@ -120,9 +134,9 @@ def main():
     for epoch in range(1, args.epochs + 1):
         model.train()
         running, batches = 0.0, 0
-        for x, target, _y, _length in loader:
-            x, target = x.to(device), target.to(device)
-            logits = model(x)
+        for x, target, y, _length in loader:
+            x, target, y = x.to(device), target.to(device), y.to(device)
+            logits = forward(model, x, y)
             loss = F.cross_entropy(
                 logits.reshape(-1, logits.size(-1)), target.reshape(-1),
                 ignore_index=IGNORE_INDEX,
@@ -174,6 +188,16 @@ def main():
             w.writeheader()
         w.writerow(row)
     print(f"appended a row to {runs}")
+
+    # The per-epoch curve, for plot_history.py. runs.csv keeps one row per run; this
+    # keeps the shape of the run, which is what the learning-curve figure needs.
+    hist_dir = Path("results/history")
+    hist_dir.mkdir(parents=True, exist_ok=True)
+    hist_path = hist_dir / f"{name}.json"
+    hist_path.write_text(json.dumps(
+        [{"epoch": h["epoch"], "train_loss": h["train"], "val_loss": h["val"],
+          "val_perplexity": math.exp(h["val"])} for h in history], indent=2))
+    print(f"wrote {hist_path}")
 
 
 if __name__ == "__main__":
