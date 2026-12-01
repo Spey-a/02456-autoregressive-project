@@ -1,2 +1,2 @@
 setting,n,frac_valid,frac_unique,nearest_identity_median,mean_plddt
-gru_guided_HU_lam0,256.0,1.0,1.0,0.5,80.75189282000065
+gru_guided_HU_lam0,256.0,1.0,1.0,0.5111111111111111,81.74197892844677

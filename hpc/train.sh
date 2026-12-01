@@ -21,3 +21,5 @@ source hpc/env.sh   # uv on the PATH, caches off the home quota
 
 # Your training command, e.g.:
 # uv run python train.py
+
+uv run python train.py --model crnn --epochs 30 --patience 5 --dropout 0.1 --layers 2 --name crnn_reg
