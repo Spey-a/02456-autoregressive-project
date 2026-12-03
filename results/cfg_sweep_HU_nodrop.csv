@@ -1,0 +1,9 @@
+family,lam,n,median_length,csv,frac_AcyP,frac_HPr,frac_HU
+HU,0.0,256,92,results/sequences/cfg_HU_lam0.csv,0.2578,0.3906,0.3516
+HU,1.0,256,93,results/sequences/cfg_HU_lam1.csv,0.0,0.0156,0.9844
+HU,2.0,256,92,results/sequences/cfg_HU_lam2.csv,0.0078,0.0,0.9922
+HU,3.0,256,92,results/sequences/cfg_HU_lam3.csv,0.0078,0.0078,0.9844
+HU,5.0,256,92,results/sequences/cfg_HU_lam5.csv,0.0195,0.0508,0.9297
+HU,10.0,256,91,results/sequences/cfg_HU_lam10.csv,0.1094,0.1133,0.7773
+HU,20.0,256,38,results/sequences/cfg_HU_lam20.csv,0.082,0.1328,0.7852
+HU,50.0,256,20,results/sequences/cfg_HU_lam50.csv,0.0117,0.0,0.9883

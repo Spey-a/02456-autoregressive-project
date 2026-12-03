@@ -1,0 +1,2 @@
+setting,n,frac_valid,frac_unique,nearest_identity_median,mean_plddt
+gru_guided_HPr_lam20,256.0,1.0,1.0,0.5803225806451613,82.4681957513094

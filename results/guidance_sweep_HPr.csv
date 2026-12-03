@@ -1,0 +1,9 @@
+family,lam,n,median_length,csv,frac_AcyP,frac_HPr,frac_HU
+HPr,0.0,256,93,results/sequences/gru_guided_HPr_lam0.csv,0.2734,0.3984,0.3281
+HPr,1.0,256,93,results/sequences/gru_guided_HPr_lam1.csv,0.0117,0.9492,0.0391
+HPr,2.0,256,92,results/sequences/gru_guided_HPr_lam2.csv,0.0,0.9961,0.0039
+HPr,3.0,256,92,results/sequences/gru_guided_HPr_lam3.csv,0.0,0.9922,0.0078
+HPr,5.0,256,91,results/sequences/gru_guided_HPr_lam5.csv,0.0,1.0,0.0
+HPr,10.0,256,90,results/sequences/gru_guided_HPr_lam10.csv,0.0,1.0,0.0
+HPr,20.0,256,90,results/sequences/gru_guided_HPr_lam20.csv,0.0078,0.9922,0.0
+HPr,50.0,256,89,results/sequences/gru_guided_HPr_lam50.csv,0.0,0.9961,0.0039

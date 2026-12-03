@@ -1,0 +1,2 @@
+setting,n,frac_valid,frac_unique,nearest_identity_median,mean_plddt
+transformer_guided_HU_lam50,256.0,1.0,1.0,0.6522458628841608,88.5495502948761

@@ -1,0 +1,7 @@
+name,model,params,epochs_run,best_epoch,val_nll,val_ppl,lr,batch_size,dropout,seed,seconds,kwargs
+mlp,mlp,31479,13,8,2.3312,10.29,0.003,128,0.0,0,5,"{""dropout"": 0.0, ""context"": 3}"
+gru,gru,229367,19,14,1.482,4.4,0.003,128,0.0,0,25,"{""dropout"": 0.0}"
+transformer,transformer,418967,18,13,1.7766,5.91,0.001,128,0.0,0,28,"{""dropout"": 0.0}"
+crnn,crnn,229495,19,14,1.4557,4.29,0.003,128,0.0,0,25,"{""dropout"": 0.0, ""label_dropout"": 0.1}"
+crnn_reg,crnn,624247,17,12,1.3956,4.04,0.003,128,0.1,0,42,"{""dropout"": 0.1, ""label_dropout"": 0.1, ""layers"": 2}"
+crnn_drop,crnn,229495,18,13,1.4438,4.24,0.003,128,0.1,0,1047,"{""dropout"": 0.1, ""label_dropout"": 0.1}"
