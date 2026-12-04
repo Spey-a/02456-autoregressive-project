@@ -1,0 +1,4 @@
+name,model,params,split,nll,perplexity
+mlp,mlp,31479,test,2.3246,10.22
+gru,gru,229367,test,1.5007,4.48
+transformer,transformer,418967,test,1.8077,6.1
